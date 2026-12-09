@@ -1,428 +1,645 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presentación Institucional</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OATE · Presentación institucional</title>
+<meta name="claude:search" content="Presentación institucional en diapositivas de la Oficina de Abordajes Técnicos Especializados. Recorre el diagnóstico, los objetivos, la nueva estructura con cuatro áreas y las funciones de la Dirección. Diseño en papel crema con bandas de color por área y tipografía serif; se navega con flechas como un deck de slides.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Public+Sans:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #13233F;
-    --ivory: #F7F5EF;
-    --ivory-2: #ECE7DA;
-    --card: #FCFBF7;
-    --band: #EFEBE1;
-    --line: #D8D1BF;
-    --gold: #B8964A;
-    --gold-text: #8A6A22;
-    --gold-light: #C9A85C;
-    --ink: #2E3A4D;
-    --muted: #4A5568;
-    --foot: #6B7280;
-    --mist: #C5CEDB;
-    --serif: 'Source Serif 4', Georgia, serif;
-    --sans: 'Public Sans', Arial, sans-serif;
-  }
+/* ===========================================
+   TEMA — cambiar estas variables cambia todo el look
+   =========================================== */
+:root {
+  --bone: #EFEAE0;          /* fondo papel */
+  --bone-2: #E5DFD2;
+  --ink: #14212B;           /* texto principal / superficie oscura */
+  --ink-soft: #3E4C57;
+  --muted: #6A757C;
+  --line: rgba(20,33,43,.16);
+  --c-fam: #8C5A3C; --c-vio: #7A2E3A; --c-mul: #2F5D62; --c-pen: #3B4A6B;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Public Sans', sans-serif;
+  --pad: 140px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --stage-bg: #d9d3c6;
+  --slide-bg: var(--bone);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body { background: #0B1527; overflow: hidden; font-family: var(--sans); }
+/* === VIEWPORT BASE (obligatorio) === */
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
 
-  /* ---------- Escenario 1920×1080 escalado a la ventana ---------- */
-  .stage {
-    position: absolute; left: 50%; top: 50%;
-    width: 1920px; height: 1080px;
-    transform-origin: center center;
-  }
-  .slide {
-    position: absolute; inset: 0;
-    width: 1920px; height: 1080px;
-    padding: 128px 128px 160px;
-    display: flex; flex-direction: column; gap: 48px;
-    background: var(--ivory); color: var(--ink);
-    opacity: 0; visibility: hidden;
-    transition: opacity .45s ease, visibility .45s;
-  }
-  .slide.active { opacity: 1; visibility: visible; }
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
 
-  /* Diapositiva clara: franja superior marina */
-  .slide.light::before {
-    content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 12px; background: var(--navy);
-  }
-  /* Portada y cierre: contenido centrado con filete vertical dorado */
-  .slide.cover { padding-left: 192px; justify-content: center; gap: 40px; }
-  .slide.cover::after {
-    content: ""; position: absolute; left: 128px; top: 128px; width: 6px; height: 824px; background: var(--gold);
-  }
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
 
-  /* ---------- Tipografía ---------- */
-  .eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-text); }
-  .head { display: flex; flex-direction: column; gap: 16px; }
-  h1 { font-family: var(--serif); font-size: 96px; font-weight: 600; line-height: 1.1; color: var(--navy); }
-  h2 { font-family: var(--serif); font-size: 64px; font-weight: 600; line-height: 1.15; color: var(--navy); }
-  h3 { font-family: var(--serif); font-size: 36px; font-weight: 600; color: var(--navy); }
-  .lead { font-size: 32px; line-height: 1.45; max-width: 1300px; }
-  .small { font-size: 24px; line-height: 1.5; color: var(--muted); }
-  .rule { width: 160px; height: 2px; background: var(--gold); border: 0; }
-  .big-num { font-family: var(--serif); font-size: 160px; font-weight: 400; line-height: 1; color: var(--gold-text); }
-  .quote { font-family: var(--serif); font-size: 72px; font-weight: 400; line-height: 1.25; }
-  .signature { font-size: 28px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #7A5D1C; }
-  .stack { display: flex; flex-direction: column; gap: 8px; }
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
 
-  /* ---------- Pie de página ---------- */
-  .footer {
-    position: absolute; left: 128px; right: 128px; bottom: 64px;
-    display: flex; justify-content: space-between;
-    font-size: 24px; color: var(--foot);
-  }
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
 
-  /* ---------- Temario ---------- */
-  .agenda { display: flex; flex-direction: column; }
-  .agenda li {
-    list-style: none; display: flex; align-items: center; gap: 40px;
-    padding: 22px 0; border-top: 1px solid var(--line);
-    font-size: 32px; color: var(--navy);
-  }
-  .agenda li:last-child { border-bottom: 1px solid var(--line); }
-  .agenda .n { font-family: var(--serif); font-size: 40px; font-weight: 600; color: var(--gold-text); width: 80px; }
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
 
-  /* ---------- Tarjetas ---------- */
-  .cards { display: flex; gap: 32px; }
-  .card {
-    flex: 1; display: flex; flex-direction: column; gap: 12px;
-    background: var(--card); padding: 40px;
-    border: 1px solid var(--line); border-top: 4px solid var(--navy);
-  }
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
 
-  /* ---------- Indicadores ---------- */
-  .kpis { display: flex; gap: 48px; }
-  .kpi { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 8px 0 8px 40px; border-left: 4px solid var(--gold); }
-  .kpi .value { font-family: var(--serif); font-size: 120px; font-weight: 600; line-height: 1; color: var(--navy); }
-  .kpi .label { font-size: 30px; font-weight: 600; color: var(--navy); }
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
 
-  /* ---------- Tabla ---------- */
-  table.data { width: 100%; border-collapse: collapse; font-size: 28px; border: 1px solid var(--line); }
-  table.data th, table.data td { padding: 16px 24px; text-align: left; }
-  table.data th { background: var(--navy); color: var(--ivory); font-weight: 600; }
-  table.data td { border-top: 1px solid var(--line); }
-  table.data tr:nth-child(even) td { background: var(--card); }
-  table.data tr:nth-child(odd) td { background: var(--band); }
-  table.data .r { text-align: right; font-variant-numeric: tabular-nums; }
-  table.data tr.total td { font-weight: 600; color: var(--navy); }
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
 
-  /* ---------- Cronología ---------- */
-  .timeline { display: flex; gap: 32px; }
-  .milestone { flex: 1; display: flex; flex-direction: column; gap: 16px; padding-top: 32px; border-top: 4px solid var(--navy); }
-  .milestone.next { border-top-color: var(--gold); }
-  .milestone .date { font-family: var(--serif); font-size: 44px; font-weight: 600; color: var(--gold-text); }
-  .milestone .label { font-size: 30px; font-weight: 600; color: var(--navy); }
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
 
-  /* ---------- Propuestas ---------- */
-  .props { display: flex; flex-direction: column; gap: 24px; }
-  .prop { display: flex; align-items: center; gap: 40px; background: var(--card); padding: 28px 40px; border: 1px solid var(--line); }
-  .prop .n {
-    font-family: var(--serif); font-size: 44px; font-weight: 600;
-    background: var(--navy); color: var(--ivory);
-    width: 96px; padding: 8px 0; text-align: center;
-  }
-  .prop .body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
 
-  /* ---------- Flujo lineal ---------- */
-  .flow { flex: 1; display: flex; align-items: center; gap: 24px; }
-  .step {
-    flex: 1; display: flex; flex-direction: column; gap: 16px;
-    background: var(--card); padding: 48px 40px;
-    border: 1px solid var(--line); border-top: 6px solid var(--navy);
-    min-height: 300px; justify-content: center;
-  }
-  .step .tag { font-size: 22px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-text); }
-  .step h3 { font-size: 48px; line-height: 1.15; }
-  .flow-arrow { flex: none; width: 96px; height: 48px; }
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
 
-  /* ---------- Árbol con bifurcación ---------- */
-  .tree { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .tree-split { width: 1664px; height: 80px; flex: none; }
-  .branches { width: 100%; display: flex; }
-  .branch { flex: 1; display: flex; flex-direction: column; align-items: center; }
-  .node {
-    width: 640px; text-align: center;
-    background: var(--card); padding: 20px 32px;
-    border: 1px solid var(--line); border-top: 6px solid var(--navy);
-  }
-  .node h3 { font-size: 36px; line-height: 1.2; }
-  .node.root { width: 480px; }
-  .node.root h3 { font-size: 48px; }
-  .v-arrow { width: 48px; height: 48px; flex: none; }
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
 
-  /* ---------- Imágenes / gráficos ---------- */
-  .gallery { flex: 1; display: flex; align-items: center; justify-content: center; gap: 48px; }
-  .gallery.three { gap: 32px; }
-  .gallery.three img { height: 410px; }
-  .gallery img {
-    height: 560px; width: auto; display: block;
-    background: #FFFFFF; padding: 24px;
-    border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(19, 35, 63, .08);
-  }
+    .deck-controls {
+        display: none !important;
+    }
+}
 
-  /* ---------- Notas del orador (tecla N) ---------- */
-  .slide aside { display: none; }
-  .notes-panel {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    background: rgba(11, 21, 39, .94); color: var(--ivory);
-    font: 18px/1.5 var(--sans); padding: 16px 24px 56px;
-    display: none;
-  }
-  body.show-notes .notes-panel { display: block; }
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
 
-  /* ---------- Controles ---------- */
-  .controls {
-    position: fixed; right: 20px; bottom: 16px; z-index: 11;
-    display: flex; align-items: center; gap: 8px;
-    font: 14px var(--sans); color: var(--mist);
-    opacity: 0; transition: opacity .3s;
-  }
-  body.ui .controls { opacity: 1; }
-  .controls button {
-    background: rgba(255,255,255,.08); color: var(--ivory);
-    border: 1px solid rgba(255,255,255,.18); border-radius: 4px;
-    width: 36px; height: 32px; cursor: pointer; font-size: 16px;
-  }
-  .controls button:hover { background: rgba(255,255,255,.18); }
-  .progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--gold); z-index: 12; transition: width .3s; }
 
-  /* ---------- Impresión / PDF: una diapositiva por página ---------- */
-  @page { size: 1920px 1080px; margin: 0; }
-  @media print {
-    body { overflow: visible; background: none; }
-    .stage { position: static; transform: none !important; }
-    .slide { position: relative; opacity: 1; visibility: visible; break-after: page; transition: none; }
-    .controls, .progress, .notes-panel { display: none !important; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
+/* === BASE DE DIAPOSITIVA === */
+.slide { background: var(--bone); color: var(--ink); font-family: var(--font-body); }
+em { font-style: italic; }
+
+/* === ANIMACIONES: se disparan al activar la diapositiva === */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+.d1{transition-delay:.08s}.d2{transition-delay:.18s}.d3{transition-delay:.28s}.d4{transition-delay:.38s}
+.d5{transition-delay:.48s}.d6{transition-delay:.58s}.d7{transition-delay:.68s}.d8{transition-delay:.78s}.d9{transition-delay:.88s}
+
+/* === CROMO: marca, número de página, franja de áreas === */
+.mark { position: absolute; left: var(--pad); top: 100px; display: flex; align-items: center; gap: 22px;
+  font-size: 22px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.mark b { width: 52px; height: 52px; background: var(--ink); color: var(--bone); font-family: var(--font-display);
+  font-style: italic; font-weight: 500; font-size: 32px; letter-spacing: 0; text-transform: none;
+  display: grid; place-items: center; }
+.mark.on-dark { color: var(--bone); } .mark.on-dark b { background: var(--bone); color: var(--ink); }
+.pnum { position: absolute; right: 200px; top: 114px; font-size: 22px; letter-spacing: .12em; color: var(--muted); }
+.pnum.on-dark { color: rgba(239,234,224,.55); right: var(--pad); }
+.strip { position: absolute; right: 0; top: 0; bottom: 0; width: 72px; display: flex; }
+.strip i { flex: 1; transform-origin: bottom; transform: scaleY(0); transition: transform 1s var(--ease); }
+.slide.visible .strip i { transform: scaleY(1); }
+.strip i:nth-child(2){transition-delay:.08s}.strip i:nth-child(3){transition-delay:.16s}.strip i:nth-child(4){transition-delay:.24s}
+
+/* === TIPOGRAFÍA COMÚN === */
+.kicker { position: absolute; left: var(--pad); top: 250px; font-size: 24px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--muted); }
+.kicker.on-dark { color: rgba(239,234,224,.6); }
+.h2 { position: absolute; left: var(--pad); top: 300px; font-family: var(--font-display); font-weight: 400;
+  font-size: 96px; line-height: 1.04; letter-spacing: -.02em; }
+.h2 .frac { font-family: var(--font-body); font-size: 26px; letter-spacing: .1em; color: var(--muted); vertical-align: middle; margin-left: 24px; }
+.lede { position: absolute; left: var(--pad); top: 820px; width: 1200px; font-size: 38px; line-height: 1.45; color: var(--ink-soft); }
+.lede.bottom { top: 860px; }
+
+/* === PORTADA Y CIERRE === */
+.s-cover .bands { position: absolute; right: 0; top: 0; bottom: 0; width: 640px; display: flex; }
+.s-cover .band { flex: 1; position: relative; transform-origin: bottom; transform: scaleY(0); transition: transform 1.1s var(--ease); }
+.s-cover.visible .band { transform: scaleY(1); }
+.s-cover .band span { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%) rotate(-90deg);
+  transform-origin: center; width: 20px; white-space: nowrap; font-size: 22px; font-weight: 600; letter-spacing: .2em;
+  text-transform: uppercase; color: rgba(255,255,255,.92); }
+.s-cover .mark { top: 110px; }
+.cover-title { position: absolute; left: var(--pad); top: 330px; width: 1080px; font-family: var(--font-display);
+  font-weight: 400; font-size: 124px; line-height: 1.02; letter-spacing: -.02em; }
+.cover-sub { position: absolute; left: var(--pad); top: 780px; width: 920px; font-size: 32px; line-height: 1.5; color: var(--ink-soft); }
+.cover-foot { position: absolute; left: var(--pad); bottom: 96px; width: 1000px; display: flex; justify-content: space-between;
+  font-size: 22px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 26px; }
+.s-close .cover-title { top: 360px; }
+.s-close .cover-sub { top: 760px; font-family: var(--font-display); font-style: italic; font-size: 56px; color: var(--ink); }
+
+/* === DIAGNÓSTICO (número gigante) === */
+.giant { position: absolute; left: calc(var(--pad) - 14px); top: 250px; font-family: var(--font-display); font-weight: 400;
+  font-size: 460px; line-height: 1; letter-spacing: -.04em; color: var(--c-vio); }
+.statement { position: absolute; left: 820px; top: 470px; width: 920px; font-family: var(--font-display); font-weight: 400;
+  font-size: 92px; line-height: 1.05; letter-spacing: -.02em; }
+.s-cover .kicker, .slide > .kicker { z-index: 2; }
+
+/* === LISTA NUMERADA (debilidades / funciones) === */
+.rows { position: absolute; left: var(--pad); right: 220px; top: 470px; list-style: none; }
+.rows li { display: grid; grid-template-columns: 110px 620px 1fr; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line); }
+.rows li:last-child { border-bottom: 1px solid var(--line); }
+.rows .n { font-size: 24px; font-weight: 600; letter-spacing: .1em; color: var(--muted); }
+.rows .t { font-family: var(--font-display); font-size: 48px; line-height: 1.1; }
+.rows .g { font-size: 30px; color: var(--ink-soft); }
+.rows.fn li { grid-template-columns: 110px 1fr; }
+
+/* === OBJETIVO GENERAL (superficie oscura) === */
+.s-dark { background: var(--ink); color: var(--bone); }
+.quote { position: absolute; left: var(--pad); top: 330px; width: 1560px; font-family: var(--font-display); font-weight: 400;
+  font-size: 86px; line-height: 1.12; letter-spacing: -.015em; }
+.quote em { color: var(--c-vio); }
+.quote-foot { position: absolute; left: var(--pad); top: 850px; width: 1300px; font-size: 34px; line-height: 1.45;
+  color: var(--ink-soft); padding-top: 30px; border-top: 1px solid var(--line); }
+
+/* === OBJETIVOS ESPECÍFICOS (grilla 4+3) === */
+.grid7 { position: absolute; left: var(--pad); right: 220px; top: 500px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.grid7 .cell { height: 220px; border-top: 3px solid var(--ink); padding-top: 26px; display: flex; flex-direction: column; gap: 18px; }
+.grid7 .cell:nth-child(4n+1){border-color:var(--c-fam)} .grid7 .cell:nth-child(4n+2){border-color:var(--c-vio)}
+.grid7 .cell:nth-child(4n+3){border-color:var(--c-mul)} .grid7 .cell:nth-child(4n+4){border-color:var(--c-pen)}
+.grid7 .n { font-size: 24px; font-weight: 600; color: var(--muted); }
+.grid7 .t { font-family: var(--font-display); font-size: 50px; line-height: 1.08; }
+
+/* === MODELO (dos columnas) === */
+.duo { position: absolute; left: var(--pad); right: 220px; top: 380px; display: grid; grid-template-columns: 1fr 1px 1fr; gap: 90px; }
+.duo-col { display: flex; flex-direction: column; gap: 30px; }
+.duo-col .verb { font-family: var(--font-display); font-style: italic; font-size: 132px; line-height: 1; letter-spacing: -.03em; }
+.duo-col .obj { font-size: 40px; line-height: 1.35; color: var(--ink-soft); width: 640px; }
+.duo-div { background: var(--line); height: 360px; }
+
+/* === ORGANIGRAMA === */
+.org { position: absolute; left: var(--pad); right: 220px; top: 320px; display: flex; flex-direction: column; align-items: center; }
+.org-top { font-size: 30px; font-weight: 600; letter-spacing: .06em; padding: 22px 48px; border: 1.5px solid var(--ink); }
+.org-line.v { width: 2px; height: 56px; background: var(--ink); }
+.org-dir { background: var(--ink); color: var(--bone); padding: 26px 64px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.org-dir span { font-family: var(--font-display); font-size: 58px; line-height: 1; }
+.org-dir small { font-size: 22px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.org-line.h { width: calc(75% + 21px); height: 2px; background: var(--ink); }
+.org-areas { width: 100%; margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.org-area { position: relative; background: var(--c); color: #fff; height: 260px; padding: 34px 30px; display: flex; flex-direction: column; justify-content: space-between; }
+.org-area::before { content: ''; position: absolute; left: 50%; top: -56px; width: 2px; height: 56px; background: var(--ink); }
+.oa-name { font-family: var(--font-display); font-size: 44px; line-height: 1.1; }
+.oa-n { font-size: 22px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+
+/* === DIAPOSITIVA DE ÁREA === */
+.s-area .area-panel { position: absolute; left: 0; top: 0; bottom: 0; width: 820px; background: var(--c); color: var(--bone); }
+.s-area .area-num { position: absolute; left: var(--pad); top: 340px; font-size: 24px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.s-area .area-name { position: absolute; left: var(--pad); top: 390px; width: 600px; font-family: var(--font-display); font-weight: 400;
+  font-size: 92px; line-height: 1.02; letter-spacing: -.02em; }
+.s-area .area-tag { position: absolute; left: var(--pad); top: 700px; font-family: var(--font-display); font-style: italic; font-size: 40px; opacity: .85; }
+.s-area .area-ref { position: absolute; left: var(--pad); bottom: 90px; font-family: var(--font-display); font-size: 46px;
+  display: flex; flex-direction: column; gap: 10px; padding-top: 28px; border-top: 1px solid rgba(239,234,224,.35); width: 560px; }
+.s-area .area-ref small { font-family: var(--font-body); font-size: 22px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.s-area .pnum { right: var(--pad); }
+.s-area .area-list { position: absolute; left: 920px; right: var(--pad); top: 0; bottom: 0; }
+.s-area .area-list .kicker { left: 0; top: 340px; color: var(--c); }
+.offices { position: absolute; left: 0; right: 0; top: 410px; list-style: none; }
+.offices li { font-family: var(--font-display); font-size: 52px; line-height: 1.15; padding: 22px 0; border-top: 1px solid var(--line); }
+.offices li:last-child { border-bottom: 1px solid var(--line); }
+.offices li small { display: block; font-family: var(--font-body); font-size: 22px; line-height: 1.3; color: var(--muted); margin-top: 6px; }
+.offices li small.shared { color: var(--c); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 18px; }
+.offices.mid li { font-size: 40px; padding: 16px 0; }
+.offices.dense { top: 390px; }
+.offices.dense li { font-size: 33px; padding: 10px 0; }
+.offices.dense li small { font-size: 19px; margin-top: 3px; }
+.offices.dense li small.shared { font-size: 16px; }
+.org-note { margin-top: 34px; font-size: 24px; color: var(--muted); }
+
+/* === DESCRIPCIÓN DE ÁREA === */
+.s-area .area-desc { position: absolute; left: var(--pad); top: 700px; width: 580px; font-size: 28px; line-height: 1.45; opacity: .88; }
+
+/* === ESPECIALIZACIÓN === */
+.lede.spec { top: 560px; width: 1300px; }
+.profs { position: absolute; left: var(--pad); right: 220px; top: 780px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.prof { border-top: 3px solid var(--c); padding-top: 24px; font-family: var(--font-display); font-size: 52px; }
+
+/* === SUBÁREAS (grilla de 4) === */
+.grid4 { position: absolute; left: var(--pad); right: 220px; top: 520px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.grid4 .cell { border-top: 3px solid var(--c); padding-top: 26px; display: flex; flex-direction: column; gap: 18px; }
+.grid4 .n { font-size: 24px; font-weight: 600; color: var(--muted); }
+.grid4 .t { font-family: var(--font-display); font-size: 46px; line-height: 1.08; }
+.grid4 .g { font-size: 26px; line-height: 1.45; color: var(--ink-soft); }
+
+/* === POOL DE PSIQUIATRÍA === */
+.pool-head { position: absolute; left: var(--pad); top: 760px; font-size: 24px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c); }
+.pool { position: absolute; left: var(--pad); right: 220px; top: 810px; list-style: none; display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 32px; }
+.pool li { border-top: 1px solid var(--line); padding-top: 18px; font-size: 28px; line-height: 1.4; color: var(--ink-soft); }
+
+/* === MODELO: tres pilares con figura === */
+.model3 { position: absolute; left: var(--pad); right: 220px; top: 470px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+.mcol { display: flex; flex-direction: column; }
+.mfig { height: 290px; border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 26px; }
+.mfig svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.svl { font: 600 13px 'Public Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; fill: #6A757C; }
+.svh { font: 400 22px 'Newsreader', serif; fill: #EFEAE0; }
+.svs { font: 600 12px 'Public Sans', sans-serif; letter-spacing: .2em; fill: #EFEAE0; opacity: .7; }
+.mcol .n { font-size: 24px; font-weight: 600; color: var(--muted); }
+.mcol h3 { margin-top: 10px; font-family: var(--font-display); font-weight: 400; font-size: 44px; line-height: 1.08; }
+.mcol p { margin-top: 14px; font-size: 26px; line-height: 1.45; color: var(--ink-soft); }
+
+/* === CONTROLES FUERA DEL ESCENARIO === */
+.deck-controls { display: flex; align-items: center; gap: 14px; font-family: 'Public Sans', sans-serif; font-size: 13px;
+  color: rgba(20,33,43,.6); opacity: 0; transition: opacity .3s; }
+body:hover .deck-controls { opacity: 1; }
+.deck-controls button { background: none; border: 1px solid rgba(20,33,43,.25); color: inherit; padding: 4px 10px; cursor: pointer; font: inherit; }
+.progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--ink); transition: width .5s var(--ease); z-index: 1000; }
+
+/* === EDICIÓN EN LÍNEA === */
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 16px; left: 16px; z-index: 10001; opacity: 0; pointer-events: none; transition: opacity .3s;
+  font: 600 13px 'Public Sans', sans-serif; letter-spacing: .08em; padding: 8px 14px; background: var(--ink); color: var(--bone); border: 0; cursor: pointer; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-toggle.active { background: var(--c-vio); }
+body.editing [contenteditable="true"] { outline: 2px dashed rgba(122,46,58,.5); outline-offset: 6px; }
+.toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bone);
+  font: 500 13px 'Public Sans', sans-serif; padding: 8px 16px; z-index: 10002; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.toast.show { opacity: 1; }
 </style>
 </head>
 <body>
+<div class="deck-viewport">
+  <main class="deck-stage" id="deckStage" aria-label="Presentación OATE">
 
-<main class="stage" id="stage">
+<section class="slide s-cover" data-title="Portada">
+  <div class="bands"><div class="band" style="background:#8C5A3C;transition-delay:0.10s"><span>Familia</span></div><div class="band" style="background:#7A2E3A;transition-delay:0.22s"><span>Violencia</span></div><div class="band" style="background:#2F5D62;transition-delay:0.34s"><span>Multifuero</span></div><div class="band" style="background:#3B4A6B;transition-delay:0.46s"><span>Penal</span></div></div>
+  <div class="mark reveal"><b>O</b>Poder Judicial de Tucumán</div>
+  <h1 class="cover-title reveal d2">Oficina de Abordajes Técnicos <em>Especializados</em></h1>
+  <p class="cover-sub reveal d3">Cuatro áreas, veintidós oficinas y un mismo propósito: aportar mirada técnica a cada decisión judicial.</p>
+  <div class="cover-foot reveal d4"><span>OATE · Diciembre 2026</span><span>Encuentro con magistrados y direcciones de las OGA</span></div>
+</section>
 
-  <!-- 1 · PORTADA -->
-  <section class="slide light cover">
-    <p class="eyebrow"></p>
-    <h1>PRESENTACION UNO</h1>
-    <!-- <p class="lead">[Subtítulo: propósito de la exposición en una línea]</p> -->
-    <hr class="rule">
-    <div class="stack">
-      <!-- <p style="font-size:30px">Exposición ante el Sr. Presidente de la Corte, [Dr. Nombre y Apellido]</p> -->
-      <!-- <p class="small">[Ciudad], [día] de [mes] de 2026</p> -->
-    </div>
-    <aside>Saludo protocolar al Sr. Presidente. Presentación de quien expone y del objetivo de la reunión.</aside>
-  </section>
+<section class="slide" data-title="Diagnóstico">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">02 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal">01 · Por qué una nueva oficina</div>
+  <div class="giant reveal d2">22</div>
+  <h2 class="statement reveal d3">oficinas técnicas fueron <em>diagnosticadas</em>.</h2>
+  <p class="lede reveal d4">El resultado: debilidades sistémicas que afectaban la prestación del servicio.</p>
+</section>
 
-  <!-- 2 · BIFURCACIÓN DESDE OVD -->
-  <section class="slide light" style="gap:40px">
-    <div class="head">
-      <h2>OVD</h2>
-    </div>
-    <div class="tree">
-      <div class="node root"><h3>OVD</h3></div>
-      <svg class="tree-split" viewBox="0 0 1664 80" aria-hidden="true">
-        <path d="M832 0 V36 M416 36 H1248 M416 36 V70 M1248 36 V70" fill="none" stroke="#B8964A" stroke-width="4"/>
-        <polyline points="404,62 416,76 428,62" fill="none" stroke="#B8964A" stroke-width="4"/>
-        <polyline points="1236,62 1248,76 1260,62" fill="none" stroke="#B8964A" stroke-width="4"/>
-      </svg>
-      <div class="branches">
-        
-        <div class="branch">
-          <div class="node"><h3>Guardia Provincial</h3></div>
-          <svg class="v-arrow" viewBox="0 0 48 48" aria-hidden="true">
-            <line x1="24" y1="4" x2="24" y2="42" stroke="#B8964A" stroke-width="4"/>
-            <polyline points="12,30 24,44 36,30" fill="none" stroke="#B8964A" stroke-width="4"/>
-          </svg>
-          <div class="node"><h3>Gabinete Especializado</h3></div>
-          <svg class="v-arrow" viewBox="0 0 48 48" aria-hidden="true">
-            <line x1="24" y1="4" x2="24" y2="42" stroke="#B8964A" stroke-width="4"/>
-            <polyline points="12,30 24,44 36,30" fill="none" stroke="#B8964A" stroke-width="4"/>
-          </svg>
-          <div class="node"><h3>Acortamiento del tiempo procesal</h3></div>
-        </div>
-        <!-- Rama 2 -->
-        <div class="branch">
-          <div class="node"><h3>Relato a evidencia</h3></div>
-          <svg class="v-arrow" viewBox="0 0 48 48" aria-hidden="true">
-            <line x1="24" y1="4" x2="24" y2="42" stroke="#B8964A" stroke-width="4"/>
-            <polyline points="12,30 24,44 36,30" fill="none" stroke="#B8964A" stroke-width="4"/>
-          </svg>
-          <div class="node"><h3>Entrevista de investigación videograbada</h3></div>
-        </div>
-      </div>
-    </div>
-    <aside>Desde la OVD el circuito se bifurca. Rama 1: Guardia Provincial, luego Gabinete Especializado, con el resultado de acortar el tiempo procesal. Rama 2: relato o evidencia, que deriva en una entrevista de investigación videograbada.</aside>
-  </section>
+<section class="slide" data-title="Debilidades">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">03 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal">Lo que encontramos</div>
+  <h2 class="h2 reveal d1">Cinco debilidades <em>sistémicas</em></h2>
+  <ol class="rows"><li class="reveal d2"><span class="n">01</span><span class="t">Fragmentación organizacional</span><span class="g">Oficinas aisladas, información en silos.</span></li><li class="reveal d3"><span class="n">02</span><span class="t">Duplicación de funciones</span><span class="g">Tareas e intervenciones superpuestas.</span></li><li class="reveal d4"><span class="n">03</span><span class="t">Cargas desiguales</span><span class="g">Sin asignación centralizada de casos.</span></li><li class="reveal d5"><span class="n">04</span><span class="t">Roles poco formalizados</span><span class="g">Estructuras difusas, difícil de evaluar.</span></li><li class="reveal d6"><span class="n">05</span><span class="t">Escasa articulación</span><span class="g">Dentro y fuera del Poder Judicial.</span></li></ol>
+</section>
 
-  <!-- 3 · CIRCUITO OVD → GABINETE → AGR -->
-  <section class="slide light">
-    <div class="head">
-      <!-- <p class="eyebrow">[Sección]</p> -->
-      <h2>Circuito de intervención</h2>
-    </div>
-    <div class="flow">
-      <div class="step">
-        <p class="tag">Paso 1</p>
-        <h3>OVD</h3>
-        <p class="small">Informe de riesgo</p>
-      </div>
-      <svg class="flow-arrow" viewBox="0 0 96 48" aria-hidden="true">
-        <line x1="4" y1="24" x2="84" y2="24" stroke="#B8964A" stroke-width="4"/>
-        <polyline points="68,8 88,24 68,40" fill="none" stroke="#B8964A" stroke-width="4"/>
-      </svg>
-      <div class="step">
-        <p class="tag">Paso 2</p>
-        <h3>Gabinete especializado en Violencia</h3>
-        <!-- <p class="small">Especialización en violencia</p> -->
-      </div>
-      <svg class="flow-arrow" viewBox="0 0 96 48" aria-hidden="true">
-        <line x1="4" y1="24" x2="84" y2="24" stroke="#B8964A" stroke-width="4"/>
-        <polyline points="68,8 88,24 68,40" fill="none" stroke="#B8964A" stroke-width="4"/>
-      </svg>
-      <div class="step">
-        <p class="tag">Paso 3</p>
-        <h3>AGR</h3>
-        <p class="small">Controla</p>
-      </div>
-    </div>
-    <!-- <footer class="footer"><span>[Dependencia] · Presentación institucional</span><span class="num"></span></footer> -->
-    <aside>Circuito: la OVD elabora el informe de riesgo, lo deriva al Gabinete especializado y de allí a AGR.</aside>
-  </section>
+<section class="slide" data-title="Objetivo general">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">04 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal">Objetivo general</div>
+  <blockquote class="quote reveal d2">Optimizar la organización, el funcionamiento y la articulación de los profesionales <em>técnicos psicosociales y médicos</em> del Poder Judicial.</blockquote>
+  <p class="quote-foot reveal d3">Intervenciones especializadas, coordinadas y eficientes en todos los Centros Judiciales.</p>
+</section>
 
-  <!-- 4 · BIFURCACIÓN DESDE PERSONAL -->
-  <section class="slide light" style="gap:40px">
-    <div class="head">
-      <!-- <h2>[Título de la diapositiva]</h2> -->
+<section class="slide" data-title="Objetivos específicos">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">05 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal">Objetivos específicos</div>
+  <h2 class="h2 reveal d1">Siete <em>compromisos</em></h2>
+  <div class="grid7"><div class="cell reveal d2"><span class="n">1</span><span class="t">Unificar criterios</span></div><div class="cell reveal d3"><span class="n">2</span><span class="t">Reducir superposiciones</span></div><div class="cell reveal d4"><span class="n">3</span><span class="t">Fortalecer la coordinación</span></div><div class="cell reveal d5"><span class="n">4</span><span class="t">Equilibrar cargas de trabajo</span></div><div class="cell reveal d6"><span class="n">5</span><span class="t">Garantizar calidad</span></div><div class="cell reveal d7"><span class="n">6</span><span class="t">Decidir con datos</span></div><div class="cell reveal d8"><span class="n">7</span><span class="t">Capacitar y acompañar</span></div></div>
+</section>
 
+<section class="slide" data-title="Modelo">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">06 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal">02 · Nueva estructura</div>
+  <h2 class="h2 reveal d1">Organización por <em>especialización</em></h2>
+  <div class="model3"><div class="mcol reveal d2"><div class="mfig"><svg viewBox="0 0 480 280"><line x1="10" y1="242" x2="470" y2="242" stroke="#14212B" stroke-width="2"/><rect x="26" y="22" width="96" height="16" fill="#8C5A3C"/><rect x="36" y="38" width="76" height="180" fill="#8C5A3C" opacity=".92"/><rect x="48" y="50" width="6" height="156" fill="#fff" opacity=".18"/><rect x="26" y="218" width="96" height="16" fill="#8C5A3C"/><text x="74" y="268" text-anchor="middle" class="svl">Familia</text><rect x="134" y="22" width="96" height="16" fill="#7A2E3A"/><rect x="144" y="38" width="76" height="180" fill="#7A2E3A" opacity=".92"/><rect x="156" y="50" width="6" height="156" fill="#fff" opacity=".18"/><rect x="134" y="218" width="96" height="16" fill="#7A2E3A"/><text x="182" y="268" text-anchor="middle" class="svl">Violencia</text><rect x="242" y="22" width="96" height="16" fill="#2F5D62"/><rect x="252" y="38" width="76" height="180" fill="#2F5D62" opacity=".92"/><rect x="264" y="50" width="6" height="156" fill="#fff" opacity=".18"/><rect x="242" y="218" width="96" height="16" fill="#2F5D62"/><text x="290" y="268" text-anchor="middle" class="svl">Multifuero</text><rect x="350" y="22" width="96" height="16" fill="#3B4A6B"/><rect x="360" y="38" width="76" height="180" fill="#3B4A6B" opacity=".92"/><rect x="372" y="50" width="6" height="156" fill="#fff" opacity=".18"/><rect x="350" y="218" width="96" height="16" fill="#3B4A6B"/><text x="398" y="268" text-anchor="middle" class="svl">Penal</text></svg></div><span class="n">1</span><h3>4 áreas de especialización temática</h3><p>Foco en la experticia técnica.</p></div><div class="mcol reveal d4"><div class="mfig"><svg viewBox="0 0 480 280"><line x1="240" y1="140" x2="80" y2="60" stroke="#14212B" stroke-width="2" opacity=".45"/><line x1="240" y1="140" x2="400" y2="60" stroke="#14212B" stroke-width="2" opacity=".45"/><line x1="240" y1="140" x2="80" y2="220" stroke="#14212B" stroke-width="2" opacity=".45"/><line x1="240" y1="140" x2="400" y2="220" stroke="#14212B" stroke-width="2" opacity=".45"/><line x1="80" y1="60" x2="28" y2="38" stroke="#8C5A3C" stroke-width="2"/><circle cx="28" cy="38" r="7" fill="#8C5A3C"/><line x1="80" y1="60" x2="18" y2="68" stroke="#8C5A3C" stroke-width="2"/><circle cx="18" cy="68" r="7" fill="#8C5A3C"/><line x1="80" y1="60" x2="40" y2="94" stroke="#8C5A3C" stroke-width="2"/><circle cx="40" cy="94" r="7" fill="#8C5A3C"/><circle cx="80" cy="60" r="26" fill="#8C5A3C"/><line x1="400" y1="60" x2="452" y2="38" stroke="#7A2E3A" stroke-width="2"/><circle cx="452" cy="38" r="7" fill="#7A2E3A"/><line x1="400" y1="60" x2="462" y2="68" stroke="#7A2E3A" stroke-width="2"/><circle cx="462" cy="68" r="7" fill="#7A2E3A"/><line x1="400" y1="60" x2="440" y2="94" stroke="#7A2E3A" stroke-width="2"/><circle cx="440" cy="94" r="7" fill="#7A2E3A"/><circle cx="400" cy="60" r="26" fill="#7A2E3A"/><line x1="80" y1="220" x2="28" y2="242" stroke="#2F5D62" stroke-width="2"/><circle cx="28" cy="242" r="7" fill="#2F5D62"/><line x1="80" y1="220" x2="18" y2="212" stroke="#2F5D62" stroke-width="2"/><circle cx="18" cy="212" r="7" fill="#2F5D62"/><line x1="80" y1="220" x2="40" y2="186" stroke="#2F5D62" stroke-width="2"/><circle cx="40" cy="186" r="7" fill="#2F5D62"/><circle cx="80" cy="220" r="26" fill="#2F5D62"/><line x1="400" y1="220" x2="452" y2="242" stroke="#3B4A6B" stroke-width="2"/><circle cx="452" cy="242" r="7" fill="#3B4A6B"/><line x1="400" y1="220" x2="462" y2="212" stroke="#3B4A6B" stroke-width="2"/><circle cx="462" cy="212" r="7" fill="#3B4A6B"/><line x1="400" y1="220" x2="440" y2="186" stroke="#3B4A6B" stroke-width="2"/><circle cx="440" cy="186" r="7" fill="#3B4A6B"/><circle cx="400" cy="220" r="26" fill="#3B4A6B"/><circle cx="240" cy="140" r="72" fill="none" stroke="#14212B" stroke-width="2" opacity=".25"/><circle cx="240" cy="140" r="58" fill="#14212B"/><text x="240" y="134" text-anchor="middle" class="svh">Dirección</text><text x="240" y="160" text-anchor="middle" class="svs">GENERAL</text></svg></div><span class="n">2</span><h3>Centraliza la estrategia, descentraliza la operación</h3><p>Dirección general centralizada; gestión operativa local descentralizada.</p></div><div class="mcol reveal d6"><div class="mfig"><svg viewBox="0 0 480 280"><path d="M30 50 C 100 50, 110 150, 170 150" fill="none" stroke="#8C5A3C" stroke-width="3"/><circle cx="30" cy="50" r="11" fill="#8C5A3C"/><path d="M30 110 C 100 110, 110 150, 170 150" fill="none" stroke="#7A2E3A" stroke-width="3"/><circle cx="30" cy="110" r="11" fill="#7A2E3A"/><path d="M30 170 C 100 170, 110 150, 170 150" fill="none" stroke="#2F5D62" stroke-width="3"/><circle cx="30" cy="170" r="11" fill="#2F5D62"/><path d="M30 230 C 100 230, 110 150, 170 150" fill="none" stroke="#3B4A6B" stroke-width="3"/><circle cx="30" cy="230" r="11" fill="#3B4A6B"/><rect x="196" y="36" width="210" height="236" fill="#E5DFD2"/><rect x="184" y="26" width="210" height="236" fill="#F6F2EA" stroke="#14212B" stroke-opacity=".3"/><rect x="170" y="14" width="210" height="236" fill="#fff" stroke="#14212B" stroke-width="2"/><rect x="380" y="34" width="24" height="40" fill="#8C5A3C"/><rect x="380" y="84" width="24" height="40" fill="#7A2E3A"/><rect x="380" y="134" width="24" height="40" fill="#2F5D62"/><rect x="380" y="184" width="24" height="40" fill="#3B4A6B"/><rect x="192" y="40" width="120" height="12" fill="#14212B"/><rect x="192" y="76" width="166" height="6" fill="#14212B" opacity=".22"/><rect x="192" y="100" width="140" height="6" fill="#14212B" opacity=".22"/><rect x="192" y="124" width="158" height="6" fill="#14212B" opacity=".22"/><rect x="192" y="148" width="120" height="6" fill="#14212B" opacity=".22"/><rect x="192" y="172" width="150" height="6" fill="#14212B" opacity=".22"/><rect x="192" y="196" width="104" height="6" fill="#14212B" opacity=".22"/><circle cx="330" cy="214" r="20" fill="none" stroke="#14212B" stroke-width="2"/><path d="M321 214 l6 6 l12 -12" fill="none" stroke="#14212B" stroke-width="3"/></svg></div><span class="n">3</span><h3>Registro digital único</h3><p>Un legajo digital único e interoperable.</p></div></div>
+</section>
 
-    </div>
-    <div class="tree">
-      <div class="node root"><h3>Personal</h3></div>
-      <svg class="tree-split" viewBox="0 0 1664 80" aria-hidden="true">
-        <path d="M832 0 V36 M416 36 H1248 M416 36 V70 M1248 36 V70" fill="none" stroke="#B8964A" stroke-width="4"/>
-        <polyline points="404,62 416,76 428,62" fill="none" stroke="#B8964A" stroke-width="4"/>
-        <polyline points="1236,62 1248,76 1260,62" fill="none" stroke="#B8964A" stroke-width="4"/>
-      </svg>
-      <div class="branches">
-        <!-- Rama 1 -->
-        <div class="branch">
-          <div class="node"><h3>Régimen Juvenil Penal</h3></div>
-          <svg class="v-arrow" viewBox="0 0 48 48" aria-hidden="true">
-            <line x1="24" y1="4" x2="24" y2="42" stroke="#B8964A" stroke-width="4"/>
-            <polyline points="12,30 24,44 36,30" fill="none" stroke="#B8964A" stroke-width="4"/>
-          </svg>
-          <div class="node"><h3>Cuerpo de Supervisores</h3></div>
-        </div>
-        <!-- Rama 2 -->
-        <div class="branch">
-          <div class="node"><h3>Centro Judicial Este</h3></div>
-        </div>
-      </div>
-    </div>
-    <aside>Desde Personal se abren dos ramas. Rama 1: Régimen Juvenil Penal, que deriva en el Cuerpo de Supervisores. Rama 2: Centro Judicial Este.</aside>
-  </section>
+<section class="slide" data-title="Organigrama">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">07 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal">Dependencia y estructura</div>
+  <div class="org">
+    <div class="org-top reveal d1">Corte Suprema de Justicia</div>
+    <div class="org-line v reveal d2"></div>
+    <div class="org-dir reveal d2"><span>Dirección</span><small>Oficina Judicial Especializada</small></div>
+    <div class="org-line v reveal d3"></div>
+    <div class="org-line h reveal d3"></div>
+    <div class="org-areas"><div class="org-area reveal d4" style="--c:#8C5A3C"><span class="oa-name">Vínculos, Familias e Infancias</span><span class="oa-n">6 oficinas</span></div><div class="org-area reveal d5" style="--c:#7A2E3A"><span class="oa-name">Violencia y Gestión Integral del Riesgo</span><span class="oa-n">6 oficinas</span></div><div class="org-area reveal d6" style="--c:#2F5D62"><span class="oa-name">Multifuero Interdisciplinario</span><span class="oa-n">4 oficinas</span></div><div class="org-area reveal d7" style="--c:#3B4A6B"><span class="oa-name">Penal</span><span class="oa-n">8 oficinas</span></div></div>
+    <p class="org-note reveal d8">22 oficinas · 2 gabinetes compartidos entre Familia y Penal</p>
+  </div>
+</section>
 
-  <!-- 5 · GRÁFICOS -->
-  <section class="slide light">
-    <div class="gallery three">
-      <img src="images/edt%201.png" alt="Entrevistas de declaración testimonial: 429 en total, con la cantidad de EDT realizadas por mes">
-      <img src="images/edt%20final.png" alt="Utilización mensual de los turnos disponibles: turnos reservados y libres por mes, de enero a octubre">
-      <img src="images/oavd.png" alt="Solicitudes de intervención: 2.600 en total, con la evolución mensual 2025 y 2026">
-    </div>
-    <aside></aside>
-  </section>
+<section class="slide" data-title="Especialización">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">08 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal">03 · Áreas temáticas</div>
+  <h2 class="h2 reveal d1">Cada profesional,<br>en <em>su materia.</em></h2>
+  <p class="lede spec reveal d2">La especialización por temática profundiza la experticia técnica y evita la dispersión en demandas heterogéneas que degradan la calidad pericial.</p>
+  <div class="profs"><div class="prof reveal d4" style="--c:#8C5A3C"><span>Psicólogos/as</span></div><div class="prof reveal d5" style="--c:#7A2E3A"><span>Trabajadores/as sociales</span></div><div class="prof reveal d6" style="--c:#2F5D62"><span>Médicos/as</span></div></div>
+</section>
 
-</main>
+<section class="slide s-area" data-title="Área Familia" style="--c:#8C5A3C">
+  <div class="area-panel">
+    <div class="mark on-dark"><b>O</b>OATE</div>
+    <div class="area-num reveal">Área 01 · NNyA</div>
+    <h2 class="area-name reveal d1">Vínculos, Familias e Infancias</h2>
+    <p class="area-desc reveal d2">Protección de derechos en el ámbito civil y familiar: procesos adoptivos y conflictos vinculares de alta intensidad.</p>
+    <div class="area-ref reveal d3"><small>Referente</small>Ps. Elina Criado</div>
+  </div>
+  <div class="pnum">09 / 17</div>
+  <div class="area-list">
+    <div class="kicker reveal d2">6 oficinas</div>
+    <ul class="offices dense"><li class="reveal d3">RUPAT<small class="">Registro Único de Postulantes a la Adopción</small></li><li class="reveal d4">Servicio de Revinculación Parental y Régimen Comunicacional</li><li class="reveal d5">Gabinete Psicosocial de Familia y Sucesiones<small class="">Juzgados en lo Civil en Familia y Sucesiones</small></li><li class="reveal d6">Gabinete Psicosocial CJ Este</li><li class="reveal d7">Gabinete Psicosocial Multifuero CJ Concepción<small class="shared">Compartido con Penal</small></li><li class="reveal d8">Gabinete Psicosocial CJ Monteros<small class="shared">Compartido con Penal</small></li></ul>
+  </div>
+</section>
 
-<div class="notes-panel" id="notes"></div>
-<div class="progress" id="progress"></div>
-<nav class="controls" aria-label="Navegación">
-  <button id="prev" title="Anterior (←)">&#8249;</button>
+<section class="slide s-area" data-title="Área Violencia" style="--c:#7A2E3A">
+  <div class="area-panel">
+    <div class="mark on-dark"><b>O</b>OATE</div>
+    <div class="area-num reveal">Área 02</div>
+    <h2 class="area-name reveal d1">Violencia y Gestión Integral del Riesgo</h2>
+    <p class="area-desc reveal d2">Respuesta institucional unificada, sin fragmentación entre OVD, OM y AGR.</p>
+    <div class="area-ref reveal d3"><small>Referente</small>Abog. Natalia Spedaletti</div>
+  </div>
+  <div class="pnum">10 / 17</div>
+  <div class="area-list">
+    <div class="kicker reveal d2">6 oficinas</div>
+    <ul class="offices mid"><li class="reveal d3">OVD CJ Capital</li><li class="reveal d4">OVD CJ Concepción</li><li class="reveal d5">OVD CJ Este</li><li class="reveal d6">OVD CJ Monteros</li><li class="reveal d7">OVD Trancas</li><li class="reveal d8">Oficina de la Mujer (OM)</li></ul>
+  </div>
+</section>
+
+<section class="slide" data-title="Violencia: subáreas" style="--c:#7A2E3A">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">11 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal" style="color:var(--c)">Área de Violencia y Gestión Integral del Riesgo</div>
+  <h2 class="h2 reveal d1">Cuatro <em>subáreas</em>, una sola respuesta</h2>
+  <div class="grid4"><div class="cell sub reveal d2"><span class="n">1</span><span class="t">Recepción de casos</span><span class="g">OVD: primera escucha y evaluación de riesgo inicial.</span></div><div class="cell sub reveal d3"><span class="n">2</span><span class="t">Gabinete Psicosocial Especializado</span><span class="g">Evaluaciones periciales en casos de alta complejidad.</span></div><div class="cell sub reveal d4"><span class="n">3</span><span class="t">Gestión de datos</span><span class="g">AGR: legajo único de los fueros civil y penal.</span></div><div class="cell sub reveal d5"><span class="n">4</span><span class="t">Oficina de la Mujer</span><span class="g">Capacitación, investigación y estadística.</span></div></div>
+</section>
+
+<section class="slide s-area" data-title="Área Multifuero" style="--c:#2F5D62">
+  <div class="area-panel">
+    <div class="mark on-dark"><b>O</b>OATE</div>
+    <div class="area-num reveal">Área 03</div>
+    <h2 class="area-name reveal d1">Multifuero Interdisciplinario</h2>
+    <p class="area-desc reveal d2">Pericias médicas y soporte psicosocial para los fueros sin gabinete propio.</p>
+    <div class="area-ref reveal d3"><small>Referente</small>Dra. María José Gandur</div>
+  </div>
+  <div class="pnum">12 / 17</div>
+  <div class="area-list">
+    <div class="kicker reveal d2">4 oficinas</div>
+    <ul class="offices"><li class="reveal d3">Cuerpo de Peritos Médicos CJ Capital</li><li class="reveal d4">Cuerpo de Peritos Médicos CJ Concepción</li><li class="reveal d5">Cuerpo de Peritos Médicos CJ Monteros</li><li class="reveal d6">Gabinete Psicosocial Multifuero CJ Capital</li></ul>
+  </div>
+</section>
+
+<section class="slide" data-title="Pool de psiquiatría" style="--c:#2F5D62">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">13 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal" style="color:var(--c)">Área Multifuero · Centralización de Psiquiatría</div>
+  <div class="giant reveal d2" style="color:var(--c)">17</div>
+  <h2 class="statement reveal d3">psiquiatras: el recurso <em>más crítico</em> del sistema.</h2>
+  <div class="pool-head reveal d3">Modelo de pool provincial</div>
+  <ul class="pool"><li class="reveal d4"><span class="t">Sin adscripción a oficinas fijas</span></li><li class="reveal d5"><span class="t">Sin tareas administrativas ni de admisión</span></li><li class="reveal d6"><span class="t">Asignación dinámica según la demanda: capacidad jurídica, internaciones y pericias complejas</span></li></ul>
+</section>
+
+<section class="slide s-area" data-title="Área Penal" style="--c:#3B4A6B">
+  <div class="area-panel">
+    <div class="mark on-dark"><b>O</b>OATE</div>
+    <div class="area-num reveal">Área 04</div>
+    <h2 class="area-name reveal d1">Penal</h2>
+    <p class="area-desc reveal d2">Intervención técnica en el proceso penal acusatorio y en la ejecución de la pena.</p>
+    <div class="area-ref reveal d3"><small>Referente</small>Ts. Adriana Barroso</div>
+  </div>
+  <div class="pnum">14 / 17</div>
+  <div class="area-list">
+    <div class="kicker reveal d2">8 oficinas</div>
+    <ul class="offices dense"><li class="reveal d3">OAVD CJ Capital<small class="">Oficina de Asistencia a la Víctima de Delitos</small></li><li class="reveal d4">OAVD CJ Concepción</li><li class="reveal d5">OAVD CJ Monteros</li><li class="reveal d6">Gabinete Psicosocial NNyA Víctimas y Testigos<small class="">Proceso Penal</small></li><li class="reveal d7">Gabinete Penal Técnico de Ejecución<small class="">Oficina de Ejecución de Condena Efectiva</small></li><li class="reveal d8">Gabinete Penal Técnico de Ejecución<small class="">Oficina de Probation y Condenas Condicionales</small></li><li class="reveal d9">Gabinete Psicosocial Multifuero CJ Concepción<small class="shared">Compartido con Familia</small></li><li class="reveal d9">Gabinete Psicosocial CJ Monteros<small class="shared">Compartido con Familia</small></li></ul>
+  </div>
+</section>
+
+<section class="slide" data-title="Funciones 1">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">15 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal">04 · Funciones de la Dirección</div>
+  <h2 class="h2 reveal d1">Qué hace <em>la Dirección</em> <span class="frac">1/2</span></h2>
+  <ol class="rows fn"><li class="reveal d2"><span class="n">01</span><span class="t">Planificación estratégica de los servicios técnicos</span></li><li class="reveal d3"><span class="n">02</span><span class="t">Criterios de intervención interdisciplinaria</span></li><li class="reveal d4"><span class="n">03</span><span class="t">Coordinación intercentros judiciales</span></li><li class="reveal d5"><span class="n">04</span><span class="t">Coordinación interinstitucional</span></li><li class="reveal d6"><span class="n">05</span><span class="t">Supervisión técnica y organizacional</span></li></ol>
+</section>
+
+<section class="slide" data-title="Funciones 2">
+  <div class="mark"><b>O</b>OATE · Poder Judicial de Tucumán</div><div class="pnum">16 / 17</div><div class="strip"><i style="background:#8C5A3C"></i><i style="background:#7A2E3A"></i><i style="background:#2F5D62"></i><i style="background:#3B4A6B"></i></div>
+  <div class="kicker reveal">04 · Funciones de la Dirección</div>
+  <h2 class="h2 reveal d1">Y además <em>la Dirección</em> <span class="frac">2/2</span></h2>
+  <ol class="rows fn"><li class="reveal d2"><span class="n">06</span><span class="t">Organización y redistribución del personal</span></li><li class="reveal d3"><span class="n">07</span><span class="t">Articulación con oficinas de soporte</span></li><li class="reveal d4"><span class="n">08</span><span class="t">Estadísticas, indicadores y reportes</span></li><li class="reveal d5"><span class="n">09</span><span class="t">Centralización de requerimientos y circuitos</span></li><li class="reveal d6"><span class="n">10</span><span class="t">Articulación con Acceso a Justicia</span></li></ol>
+</section>
+
+<section class="slide s-cover s-close" data-title="Cierre">
+  <div class="bands"><div class="band" style="background:#8C5A3C;transition-delay:0.10s"><span>Familia</span></div><div class="band" style="background:#7A2E3A;transition-delay:0.22s"><span>Violencia</span></div><div class="band" style="background:#2F5D62;transition-delay:0.34s"><span>Multifuero</span></div><div class="band" style="background:#3B4A6B;transition-delay:0.46s"><span>Penal</span></div></div>
+  <div class="mark reveal"><b>O</b>OATE · Poder Judicial de Tucumán</div>
+  <h2 class="cover-title reveal d2">Una dirección, cuatro áreas, <em>un mismo estándar.</em></h2>
+  <p class="cover-sub reveal d3">Gracias.</p>
+  <div class="cover-foot reveal d4"><span>Oficina de Abordajes Técnicos Especializados</span><span>Diciembre 2026</span></div>
+</section>
+  </main>
+</div>
+
+<!-- Controles (fuera del escenario 16:9) -->
+<nav class="deck-controls" aria-label="Navegación">
+  <button id="prevBtn" aria-label="Anterior">Anterior</button>
   <span id="counter">1 / 1</span>
-  <button id="next" title="Siguiente (→)">&#8250;</button>
-  <button id="full" title="Pantalla completa (F)">&#x26F6;</button>
+  <button id="nextBtn" aria-label="Siguiente">Siguiente</button>
 </nav>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Modo edición (E)">EDITAR</button>
+<div class="toast" id="toast"></div>
 
 <script>
-  (function () {
-    var stage = document.getElementById('stage');
-    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-    var counter = document.getElementById('counter');
-    var progress = document.getElementById('progress');
-    var notes = document.getElementById('notes');
-    var current = 0;
-
-    // Numeración automática del pie de página
-    slides.forEach(function (s, k) {
-      s.querySelectorAll('.num').forEach(function (n) { n.textContent = String(k + 1).padStart(2, '0'); });
+/* ===========================================
+   CONTROLADOR DE LA PRESENTACIÓN
+   Teclado, táctil, rueda del mouse y escalado del escenario
+   =========================================== */
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.current = 0;
+    this.wheelLock = false;
+    this.setupScale(); this.setupKeys(); this.setupTouch(); this.setupWheel(); this.setupButtons();
+    const fromHash = parseInt(location.hash.slice(1), 10);
+    this.show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+  }
+  setupScale() {
+    const fit = () => {
+      const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+      this.stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+    };
+    fit(); addEventListener('resize', fit);
+  }
+  setupKeys() {
+    document.addEventListener('keydown', e => {
+      if (document.body.classList.contains('editing')) return;
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.next(); }
+      if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.prev(); }
+      if (e.key === 'Home') this.show(0);
+      if (e.key === 'End') this.show(this.slides.length - 1);
     });
-
-    function fit() {
-      var scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-      stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
-    }
-
-    function go(n) {
-      current = Math.max(0, Math.min(slides.length - 1, n));
-      slides.forEach(function (s, k) { s.classList.toggle('active', k === current); });
-      counter.textContent = (current + 1) + ' / ' + slides.length;
-      progress.style.width = ((current + 1) / slides.length * 100) + '%';
-      var aside = slides[current].querySelector('aside');
-      notes.textContent = aside ? aside.textContent : '';
-      history.replaceState(null, '', '#' + (current + 1));
-    }
-
-    function toggleFull() {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
-      else document.exitFullscreen();
-    }
-
-    document.addEventListener('keydown', function (e) {
-      switch (e.key) {
-        case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
-          e.preventDefault(); go(current + 1); break;
-        case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
-          e.preventDefault(); go(current - 1); break;
-        case 'Home': go(0); break;
-        case 'End': go(slides.length - 1); break;
-        case 'f': case 'F': toggleFull(); break;
-        case 'n': case 'N': document.body.classList.toggle('show-notes'); break;
-      }
-    });
-
-    document.getElementById('prev').addEventListener('click', function () { go(current - 1); });
-    document.getElementById('next').addEventListener('click', function () { go(current + 1); });
-    document.getElementById('full').addEventListener('click', toggleFull);
-
-    // Gestos táctiles
-    var x0 = null;
-    document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    document.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 50) go(current + (dx < 0 ? 1 : -1));
+  }
+  setupTouch() {
+    let x0 = null;
+    addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => {
+      if (x0 === null || document.body.classList.contains('editing')) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) dx < 0 ? this.next() : this.prev();
       x0 = null;
     });
+  }
+  setupWheel() {
+    addEventListener('wheel', e => {
+      if (this.wheelLock || document.body.classList.contains('editing') || Math.abs(e.deltaY) < 20) return;
+      this.wheelLock = true; e.deltaY > 0 ? this.next() : this.prev();
+      setTimeout(() => this.wheelLock = false, 700);
+    }, { passive: true });
+  }
+  setupButtons() {
+    document.getElementById('prevBtn').onclick = () => this.prev();
+    document.getElementById('nextBtn').onclick = () => this.next();
+  }
+  next() { this.show(this.current + 1); }
+  prev() { this.show(this.current - 1); }
+  show(i) {
+    this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+    this.slides.forEach((s, j) => { s.classList.toggle('active', j === this.current); s.classList.toggle('visible', j === this.current); });
+    document.getElementById('counter').textContent = `${this.current + 1} / ${this.slides.length}`;
+    document.getElementById('progress').style.width = `${(this.current + 1) / this.slides.length * 100}%`;
+    history.replaceState(null, '', '#' + (this.current + 1));
+  }
+}
+const deck = new SlidePresentation();
 
-    // Controles visibles solo al mover el mouse
-    var t;
-    document.addEventListener('mousemove', function () {
-      document.body.classList.add('ui');
-      clearTimeout(t);
-      t = setTimeout(function () { document.body.classList.remove('ui'); }, 2000);
-    });
+/* ===========================================
+   EDICIÓN EN LÍNEA
+   E o esquina superior izquierda: activar · Ctrl+S: descargar HTML
+   =========================================== */
+const editor = {
+  isActive: false,
+  key: 'oate-deck-edits',
+  targets() { return document.querySelectorAll('.slide h1, .slide h2, .slide p, .slide li .t, .slide li .g, .slide .offices li, .slide blockquote, .slide .kicker, .slide .area-ref, .slide .area-tag, .slide .cell .t, .slide .oa-name'); },
+  toggleEditMode() {
+    this.isActive = !this.isActive;
+    document.body.classList.toggle('editing', this.isActive);
+    document.getElementById('editToggle').classList.toggle('active', this.isActive);
+    document.getElementById('editToggle').textContent = this.isActive ? 'LISTO' : 'EDITAR';
+    this.targets().forEach(el => el.setAttribute('contenteditable', this.isActive ? 'true' : 'false'));
+    if (!this.isActive) this.save();
+  },
+  save() {
+    const data = [...this.targets()].map(el => el.innerHTML);
+    try { localStorage.setItem(this.key, JSON.stringify(data)); } catch (e) {}
+  },
+  restore() {
+    try {
+      const data = JSON.parse(localStorage.getItem(this.key) || 'null');
+      if (Array.isArray(data)) { const t = this.targets(); if (t.length === data.length) t.forEach((el, i) => el.innerHTML = data[i]); }
+    } catch (e) {}
+  },
+  download() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    clone.querySelector('body').classList.remove('editing');
+    const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'OATE-presentacion.html'; a.click();
+    toast('HTML descargado');
+  }
+};
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
+editor.restore();
 
-    window.addEventListener('resize', fit);
-    fit();
-    go((parseInt(location.hash.slice(1), 10) || 1) - 1);
-  })();
+const hotzone = document.querySelector('.edit-hotzone');
+const editToggle = document.getElementById('editToggle');
+let hideTimeout = null;
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+document.addEventListener('keydown', e => {
+  if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') editor.toggleEditMode();
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); editor.save(); editor.download(); }
+});
+document.addEventListener('input', () => editor.save());
 </script>
 </body>
 </html>
